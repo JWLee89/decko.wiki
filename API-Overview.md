@@ -16,7 +16,11 @@ from decko import Decko
 
 dk = Dekco(__name__)
 
-@pj.slower_than(50)
+def handle_event(time_elapsed):
+    print(f"warning! The event took {time_elapsed} ms")
+
+# Do something 
+@dk.slower_than(50, callback=handle_event)
 def long_list(n):
     return list(range(n))
 
