@@ -5,11 +5,18 @@ The decko framework is divided into the following sections
 
 Each decorator can be decorated so that it runs either `before` or `after` the wrapping function is decorated. 
 
+## Installing
+
+Decko is available via pip
+
+```shell
+pip install -U decko
+```
 
 ## Getting Started 
 
 Getting started is simple: All one needs to do is import Decko after installing. 
-Note: Right now, the application is still under development. Once version 0.1 is released, it will be available via pip. 
+Note: Right now, the application is still under development. 
 
 ```python
 from decko import Decko
