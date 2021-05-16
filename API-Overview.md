@@ -13,6 +13,14 @@ Decko is available via pip
 pip install -U decko
 ```
 
+## Uninstalling
+
+To uninstall Decko, simply type in
+
+```shell
+pip uninstall decko
+```
+
 ## Getting Started 
 
 Getting started is simple: All one needs to do is import Decko after installing. 
