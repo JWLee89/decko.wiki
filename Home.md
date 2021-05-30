@@ -32,7 +32,9 @@ pip uninstall decko
 
 Decko's API is divided into two main parts.
 
-1. `decorators.py`: This provides a rich set of pre-built decorators that can be used immediately in your projects. 
+### 1. `decorators.py`: 
+
+This provides a rich set of pre-built decorators that can be used immediately in your projects. 
 The main decorator is called `deckorator`, a utility decorator for creating decorators. To demonstrate its power, 
 the code below is a simple `timer()` decorator that measures the runtime of a function without using `deckorator`.
 
@@ -143,6 +145,10 @@ Traceback (most recent call last):
 TypeError: Passed invalid type: <class 'int'>. Expected type: 'typing.Callable'
 ----------------------------------------------------------------------------------
 ```
+
+### 2. Decko 
+
+This class provides state management for decorators and allows users to track the statistics for decorators created using `decko` for extending and debugging purposes.
 
 **Status**: This wiki will be updated periodically as new features are added.
 
