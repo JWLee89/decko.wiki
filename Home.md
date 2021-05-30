@@ -32,7 +32,7 @@ pip uninstall decko
 
 Decko's API is divided into two main parts.
 
-`decorators.py`: This provides a rich set of pre-built decorators that can be used immediately in your projects. 
+1. `decorators.py`: This provides a rich set of pre-built decorators that can be used immediately in your projects. 
 The main decorator is called `deckorator`, a utility decorator for creating decorators. To demonstrate its power, 
 the code below is a simple `timer()` decorator that measures the runtime of a function without using `deckorator`.
 
