@@ -133,7 +133,7 @@ if __name__ == "__main__":
 
     create_list(1000000)
 
------- Output -------
+------------------------------------ Console -------------------------------------
 
 Traceback (most recent call last):
   File "..., line 21, in <module>
@@ -141,6 +141,7 @@ Traceback (most recent call last):
   File "...", line 228, in returned_obj
     raise TypeError(f"Passed invalid type: {type(decorator_arg)}. "
 TypeError: Passed invalid type: <class 'int'>. Expected type: 'typing.Callable'
+----------------------------------------------------------------------------------
 ```
 
 **Status**: This wiki will be updated periodically as new features are added.
