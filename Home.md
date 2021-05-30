@@ -37,6 +37,9 @@ The main decorator is called `deckorator`, a utility decorator for creating deco
 the code below is a simple `timer()` decorator that measures the runtime of a function without using `deckorator`.
 
 ```python
+import time
+
+
 def timer(func):
     """
     An ordinary decorator.
@@ -51,6 +54,15 @@ def timer(func):
         return output
 
     return inner
+
+
+if __name__ == "__main__":
+
+    @timer
+    def create_list(n):
+        return list(range(n))
+
+    create_list(1000000)
 ```  
 
 **Status**: This wiki will be updated periodically as new features are added.
