@@ -65,6 +65,34 @@ if __name__ == "__main__":
     create_list(1000000)
 ```  
 
+Now, we will create the decorator using `deckorator`.
+
+```python
+from decko import deckorator
+import time
+
+
+@deckorator
+def timer(wrapped_function,
+          *args,
+          **kwargs):
+    start_time = time.time()
+    output = wrapped_function(*args, **kwargs)
+    elapsed = time.time() - start_time
+    print(f"Time elapsed: {elapsed}")
+    return output
+
+
+if __name__ == "__main__":
+
+    @timer
+    def create_list(n):
+        return list(range(n))
+
+    create_list(1000000)
+```
+
+
 **Status**: This wiki will be updated periodically as new features are added.
 
 **Updated on**: May 30/05/21
