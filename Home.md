@@ -39,7 +39,6 @@ the code below is a simple `timer()` decorator that measures the runtime of a fu
 ```python
 import time
 
-
 def timer(func):
     def inner(*args, **kwargs):
         start_time = time.time()
@@ -87,6 +86,62 @@ if __name__ == "__main__":
     create_list(1000000)
 ```
 
+Note that the nested function is now gone. This helps reduce boilerplate when writing custom decorators. 
+**But that's not all!**
+
+`deckorator` makes it easy to create decorators that decorate functions and classes, and also accept arguments. 
+Users can provide templates so that errors are thrown if the decorator is defined using more than or fewer arguments 
+than what was specified. For example ...
+
+```Python
+from decko import deckorator
+import time
+import typing as t
+
+
+@deckorator(t.Callable)
+def timer(wrapped_function,
+          # this is required by the "timer" decorator
+          callback, # If not specified, we will set print as the default
+          *args,
+          **kwargs):
+    start_time = time.time()
+    output = wrapped_function(*args, **kwargs)
+    elapsed = time.time() - start_time
+    callback(f"Time elapsed: {elapsed}")
+    return output
+
+if __name__ == "__main__":
+
+    @timer(print)
+    def create_list(n):
+        return list(range(n))
+
+    create_list(1000000)
+```
+
+If we try to provide a non-callable object such as an int to the timer decorator, we will get an error, because `deckorator` 
+performs type checking when creating the decorator by default. 
+
+```python
+
+if __name__ == "__main__":
+    # Remember, our decorator only accepts callable objects ... 
+    @timer(10)
+    def create_list(n):
+        return list(range(n))
+
+    create_list(1000000)
+
+------ Output -------
+
+Traceback (most recent call last):
+  File "..., line 21, in <module>
+    @timer(10)
+  File "...", line 228, in returned_obj
+    raise TypeError(f"Passed invalid type: {type(decorator_arg)}. "
+TypeError: Passed invalid type: <class 'int'>. Expected type: 'typing.Callable'
+```
 
 **Status**: This wiki will be updated periodically as new features are added.
 
