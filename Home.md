@@ -36,7 +36,7 @@ Decko's API is divided into two main parts.
 The main decorator is called `deckorator`, a utility decorator for creating decorators. To demonstrate its power, 
 the code below is a simple `timer()` decorator that measures the runtime of a function without using `deckorator`.
 
-```
+```python
 def timer(func):
     """
     An ordinary decorator.
