@@ -41,11 +41,6 @@ import time
 
 
 def timer(func):
-    """
-    An ordinary decorator.
-    Will be used to check the
-    performance of decorated function
-    """
     def inner(*args, **kwargs):
         start_time = time.time()
         output = func(*args, **kwargs)
