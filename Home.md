@@ -36,56 +36,100 @@ Decko's API is divided into two main parts.
 
 This provides a rich set of pre-built decorators that can be used immediately in your projects. 
 The main decorator is called `deckorator`, a utility decorator for creating decorators. To demonstrate its power, 
-the code below is a simple `timer()` decorator that measures the runtime of a function without using `deckorator`.
-
-```python
-import time
-
-def timer(func):
-    def inner(*args, **kwargs):
-        start_time = time.time()
-        output = func(*args, **kwargs)
-        elapsed = time.time() - start_time
-        print(f"Time elapsed: {elapsed}")
-        return output
-
-    return inner
-
-
-if __name__ == "__main__":
-
-    @timer
-    def create_list(n):
-        return list(range(n))
-
-    create_list(1000000)
-```  
-
-Now, we will create the decorator using `deckorator`.
+the code below is a simple `slower_than()` decorator that calls a callback if a function is slower than threshold time, 
+without `deckorator`.
 
 ```python
 from decko import deckorator
-import time
+from time import process_time
+import typing as t
 
 
-@deckorator
-def timer(wrapped_function,
-          *args,
-          **kwargs):
-    start_time = time.time()
-    output = wrapped_function(*args, **kwargs)
-    elapsed = time.time() - start_time
-    print(f"Time elapsed: {elapsed}")
-    return output
+def slower_than(threshold_time: t.Union[int, float], callback: t.Callable):
+    # Do something if wrapped function runs slower than threshold time
+
+    if not isinstance(threshold_time, (int, float)):
+        raise TypeError("threshold_time must be either an int or float")
+
+    if not isinstance(callback, t.Callable):
+        raise TypeError("callback must be a callable object")
+
+    def wrapper(func):
+
+        def inner(*args, **kwargs):
+            start = process_time() * 1000
+            output = func(*args, **kwargs)
+            elapsed = (process_time() * 1000) - start
+            if elapsed > threshold_time:
+                callback(elapsed, threshold_time)
+            return output
+
+        return inner
+
+    return wrapper
+
+
+def gogo(input_data):
+    input_size, milliseconds = input_data
+
+    def handle_slow_function(elapsed, threshold_time):
+        print(f"We exceeded threshold time: {threshold_time} ms. "
+              f"Time elapsed: {elapsed:.2f} ms")
+
+    @slower_than(milliseconds, handle_slow_function)
+    def long_func(n):
+        x = 0
+        for i in range(n):
+            x += i
+        return x
+
+    long_func(input_size)
 
 
 if __name__ == "__main__":
+    gogo((10000000, 100.0))
+```  
 
-    @timer
-    def create_list(n):
-        return list(range(n))
+Now, we will create the decorator using `deckorator`. Replace the existing `slower_than` implementation with the following
 
-    create_list(1000000)
+```python
+# REPLACE THIS
+# def slower_than(threshold_time: t.Union[int, float], callback: t.Callable):
+#     # Do something if wrapped function runs slower than threshold time
+# 
+#     if not isinstance(threshold_time, (int, float)):
+#         raise TypeError("threshold_time must be either an int or float")
+# 
+#     if not isinstance(callback, t.Callable):
+#         raise TypeError("callback must be a callable object")
+# 
+#     def wrapper(func):
+# 
+#         def inner(*args, **kwargs):
+#             start = process_time() * 1000
+#             output = func(*args, **kwargs)
+#             elapsed = (process_time() * 1000) - start
+#             if elapsed > threshold_time:
+#                 callback(elapsed, threshold_time)
+#             return output
+# 
+#         return inner
+# 
+#     return wrapper
+
+# With
+@deckorator((float, int), t.Callable)
+def slower_than(wrapped_function: t.Callable,
+                threshold_time: t.Union[int, float],
+                callback: t.Callable,
+                *args, **kwargs):
+    # Much shorter and cleaner
+    start = process_time() * 1000
+    output = wrapped_function(*args, **kwargs)
+    elapsed = (process_time() * 1000) - start
+    if elapsed > threshold_time:
+        callback(elapsed, threshold_time)
+    return output
 ```
 
 Note that the nested function is now gone. This helps reduce boilerplate when writing custom decorators. 
