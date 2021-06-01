@@ -2,13 +2,7 @@ Decko is the batteries-included extension of `deckorator`, providing state-manag
 
 ## Getting Started 
 
-To get started, first install decko via `pip`.
-
-```shell
-pip install -U decko
-```
-
-Afterwards, open up a python script and paste in the following code
+Open up a python script and paste in the following code
 
 ```python
 from src.decko import Decko
