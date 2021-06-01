@@ -1,0 +1,1 @@
+Decko is the batteries-included extension of `deckorator`, providing state-management and built-in utilities for creating manageable decorator chains. Decko also makes event-driven programming easy via built-in decorator functions, allowing users to easily add hooks to class members so that users can add actions when member variables are updated.
