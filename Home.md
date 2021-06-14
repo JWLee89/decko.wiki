@@ -145,26 +145,32 @@ than what was specified. For example ...
 from decko import deckorator
 import time
 import typing as t
-
-
 @deckorator(t.Callable)
-def timer(wrapped_function,
+def timer(
+          # first argument is always the wrapped function
+          wrapped_function,
+          # After the wrapped function, the arguments that follow are 
+          # the type template arguments. 
+          # this decorator accepts one argument of type <t.Callable> 
           # this is required by the "timer" decorator
-          callback, # If not specified, we will set print as the default
+          # if type is not callable, deckorator will raise an error.
+          callback,
+          # Since one template arg of type callable is specified, 
+          # *args, **kwargs refers to arguments passed into 
+          # decorated function. In this example, it would be create_list(n)
           *args,
           **kwargs):
     start_time = time.time()
     output = wrapped_function(*args, **kwargs)
     elapsed = time.time() - start_time
+    # Here, callback accepts one string argument 
+    # In decorated create_list(), print is the callback function
     callback(f"Time elapsed: {elapsed}")
     return output
-
 if __name__ == "__main__":
-
     @timer(print)
     def create_list(n):
         return list(range(n))
-
     create_list(1000000)
 ```
 
