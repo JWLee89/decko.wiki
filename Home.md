@@ -145,6 +145,8 @@ than what was specified. For example ...
 from decko import deckorator
 import time
 import typing as t
+
+
 @deckorator(t.Callable)
 def timer(
           # first argument is always the wrapped function
