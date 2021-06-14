@@ -133,7 +133,9 @@ def slower_than(wrapped_function: t.Callable,
 ```
 
 Note that the nested function is now gone. This helps reduce boilerplate when writing custom decorators. 
-**But that's not all!**
+Note that in `@deckorator((float, int), t.Callable)`, the arguments `((float, int), t.Callable)` indicates that the new decorator 
+`slower_than` accepts two arguments. The first argument can be of either type `int` or `float`. 
+The second argument is of type `t.Callable`. If the passed in arguments do not match the type, `deckorator` will raise an error.
 
 `deckorator` makes it easy to create decorators that decorate functions and classes, and also accept arguments. 
 Users can provide templates so that errors are thrown if the decorator is defined using more than or fewer arguments 
